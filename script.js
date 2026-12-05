@@ -29,6 +29,22 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Fires Google Analytics / Google Ads and Meta Pixel events when a user
+ * initiates a WhatsApp booking or chat (safe no-op if tags are not installed).
+ */
+function trackWhatsAppLead(source) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", {
+      event_category: "WhatsApp",
+      event_label: source,
+    });
+  }
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Contact", { content_name: source });
+  }
+}
+
 function initYear() {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -81,6 +97,7 @@ function initWhatsAppLinks() {
     el.href = buildWhatsAppUrl(defaultMsg);
     el.target = "_blank";
     el.rel = "noopener noreferrer";
+    el.addEventListener("click", () => trackWhatsAppLead(el.id || "direct_whatsapp"));
   });
 }
 
@@ -154,6 +171,7 @@ function initQuoteForm() {
     }
 
     window.open(buildWhatsAppUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
+    trackWhatsAppLead(`quote_form_${serviceSelect.value}`);
     setStatus("Opening WhatsApp with your trip details ready to send.", "success");
   });
 }

@@ -568,6 +568,7 @@ p {
   position: relative;
   background: var(--surface-alt);
   min-height: 290px;
+  max-height: 360px;
   border-right: 1px solid var(--border);
   overflow: hidden;
 }
@@ -576,7 +577,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 45%;
 }
 
 .single-vehicle-visual .fleet-tag {
@@ -931,6 +932,102 @@ p {
   transform: translateY(-2px);
 }
 
+/* Destinations Gallery */
+.destinations-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.destination-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.destination-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.destination-card:hover .destination-media img {
+  transform: scale(1.04);
+}
+
+.destination-badge {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  background: rgba(15, 41, 58, 0.88);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.destination-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.destination-body h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.45rem;
+}
+
+.destination-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+/* Legal / Privacy Policy Page */
+.legal-doc {
+  max-width: 780px;
+}
+
+.legal-doc h1 {
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  margin-bottom: 0.4rem;
+}
+
+.legal-doc h2 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.legal-doc ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.legal-updated {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.inline-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
   .hero-grid,
@@ -947,6 +1044,7 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .destinations-grid,
   .reviews-grid,
   .steps-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -989,6 +1087,7 @@ p {
 
   .trust-grid,
   .services-grid,
+  .destinations-grid,
   .reviews-grid,
   .steps-grid,
   .footer-grid,

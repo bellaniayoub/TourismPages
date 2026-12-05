@@ -1,32 +1,33 @@
 # Bellani Transport — Marrakech Private Driver Landing Page
 
-A responsive, zero-dependency HTML/CSS/JavaScript landing page built for an **individual private tourism driver** in Marrakech (`Bellani Transport`), with **100% WhatsApp-based booking** and a dedicated single-vehicle showcase.
+A responsive, zero-dependency HTML/CSS/JavaScript landing page built for an **individual private tourism driver** in Marrakech (`Bellani Transport`), with **100% WhatsApp-based booking**, destination photography, privacy policy, and ad conversion tracking hooks.
 
 ## Files
 
-- `index.html` — Bellani Transport layout (RAK Airport pickups, Riad gate coordination, Agafay Desert, Essaouira, Ourika/Atlas, Casablanca) and WhatsApp quote builder.
+- `index.html` — Bellani Transport landing page (RAK Airport pickups, Hyundai Staria showcase, Marrakech Medina / Agafay / Ourika gallery, sample rates, reviews, FAQ, and commented Google/Meta tracking tags).
+- `privacy.html` — Privacy Policy, booking terms, and cancellation policy (required for Google Ads & Meta Ads).
 - `styles.css` — Responsive design system with CSS custom properties (`:root` variables).
-- `script.js` — WhatsApp message builder, EUR/MAD indicative rate estimator, route prefill, and FAQ accordion.
+- `script.js` — WhatsApp message builder, EUR/MAD indicative rate estimator, route prefill, FAQ accordion, and `trackWhatsAppLead` conversion hooks.
 - `logo.png` — Transparent brand icon used in the header, footer, and browser favicon.
 - `vehicle.jpg` — Photo displayed in the `My Vehicle` section.
+- `images/` — Destination photos (`medina.jpg`, `agafay.jpg`, `ourika.jpg`).
 
-## Quick Setup Before Going Live
+## Pre-Ad Launch Checklist
 
-1. **Set Your WhatsApp Number (`script.js` & `index.html`)**
+1. **Set Your Real WhatsApp Number (`script.js` & `index.html`)**
    - In `script.js`, set `CONFIG.whatsappNumber` to your Morocco WhatsApp number without `+` or spaces (example: `"212612345678"`).
    - Update the visible phone number and `Agrément Transport Touristique` license number in `index.html` (footer & JSON-LD).
-2. **Update Vehicle Photo & Description**
-   - Replace `vehicle.jpg` with a photo of your actual vehicle if desired and update the model/passenger description under `#vehicle` in `index.html`.
-3. **Adjust Rates & Routes**
-   - Update `BASE_RATES` and `CONFIG.madPerEur` in `script.js`.
-   - Update the route cards under `#routes` in `index.html` to match your exact prices.
+2. **Connect a Custom Domain**
+   - Replace `https://yourdomain.com` in `index.html` (`og:url`, `og:image`, and JSON-LD) once your domain is connected.
+3. **Replace Vehicle Photo & Sample Reviews**
+   - Swap `vehicle.jpg` with a clean photo of your own Hyundai Staria (without dealer watermark) and replace sample reviews with real traveler feedback.
+4. **Enable Conversion Tracking (Optional for Ads)**
+   - Uncomment the Google Tag (`gtag`) and/or Meta Pixel snippet in `index.html` `<head>` and paste your real ID. `script.js` automatically fires lead events on WhatsApp booking clicks.
 
-## Local Preview & Publishing
-
-Open `index.html` directly in your browser, or push updates to GitHub Pages:
+## Publishing Updates to GitHub Pages
 
 ```powershell
 git add .
-git commit -m "Update Bellani Transport details"
+git commit -m "Add destination photos, privacy policy, and ad tracking hooks"
 git push
 ```
