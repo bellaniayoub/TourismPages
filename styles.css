@@ -208,15 +208,13 @@ p {
   gap: 0.65rem;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--navy);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  padding: 7px;
+.brand-logo {
+  height: 46px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(15, 41, 58, 0.16);
 }
 
 .brand-text {
@@ -525,7 +523,6 @@ p {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.fleet-grid,
 .reviews-grid {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -561,53 +558,35 @@ p {
   margin-bottom: 1rem;
 }
 
-/* Fleet */
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.filter-btn {
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.5rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-}
-
-.filter-btn.active {
-  background: var(--navy);
-  color: #fff;
-  border-color: var(--navy);
-}
-
-.fleet-card {
+/* Single Vehicle Showcase */
+.single-vehicle-card {
   padding: 0;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+}
+
+.single-vehicle-visual {
+  background: linear-gradient(135deg, #e9e3d5, #f7f4ec);
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-}
-
-.fleet-card.is-hidden {
-  display: none;
-}
-
-.fleet-visual {
-  background: linear-gradient(135deg, #e9e3d5, #f7f4ec);
-  padding: 1.25rem 1.5rem 1rem;
-  position: relative;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
   color: var(--navy);
-  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
 
-.fleet-visual svg {
+.single-vehicle-visual svg {
   margin-inline: auto;
-  height: 76px;
+  width: min(260px, 100%);
+  height: auto;
+}
+
+.vehicle-photo-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .fleet-tag {
@@ -618,44 +597,49 @@ p {
   letter-spacing: 0.05em;
   background: var(--surface);
   color: var(--navy);
-  padding: 0.22rem 0.55rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  margin-bottom: 0.5rem;
 }
 
-.fleet-body {
-  padding: 1.4rem;
+.single-vehicle-body {
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 1rem;
 }
 
 .fleet-title-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
-.fleet-body p {
-  font-size: 0.9rem;
+.single-vehicle-body p {
+  font-size: 0.95rem;
   color: var(--text-muted);
+  margin: 0;
 }
 
 .price-pill {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--accent);
   white-space: nowrap;
 }
 
-.specs-list {
-  margin: 0 0 1.25rem;
-  padding-left: 1.1rem;
-  font-size: 0.88rem;
+.specs-grid {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
   color: var(--text);
   display: grid;
-  gap: 0.3rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem 1.25rem;
+}
+
+.single-vehicle-actions {
   margin-top: auto;
 }
 
@@ -859,11 +843,25 @@ p {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.footer-logo {
+  height: 42px;
+  width: auto;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
 .footer-brand {
   display: block;
   color: #fff;
   font-size: 1.15rem;
-  margin-bottom: 0.5rem;
 }
 
 .footer-note {
@@ -938,15 +936,20 @@ p {
 
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
-  .hero-grid {
+  .hero-grid,
+  .single-vehicle-card {
     grid-template-columns: 1fr;
+  }
+
+  .single-vehicle-visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .fleet-grid,
   .reviews-grid,
   .steps-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -989,10 +992,10 @@ p {
 
   .trust-grid,
   .services-grid,
-  .fleet-grid,
   .reviews-grid,
   .steps-grid,
-  .footer-grid {
+  .footer-grid,
+  .specs-grid {
     grid-template-columns: 1fr;
   }
 

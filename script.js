@@ -1,26 +1,25 @@
 /**
- * Marrakech Tourism Transport — 100% WhatsApp Booking & Quote Logic
+ * Bellani Transport (Marrakech) — Individual Driver WhatsApp Booking Logic
  * IMPORTANT: Replace `whatsappNumber` below with your real Morocco WhatsApp number
  * in international format without '+' or spaces (e.g., "212612345678").
  */
 
 const CONFIG = {
-  whatsappNumber: "212705567991",
+  whatsappNumber: "212600000000",
   madPerEur: 10, // Approximate display conversion (1 EUR ≈ 10 MAD)
 };
 
-// Indicative EUR price ranges per vehicle — adjust to your exact Marrakech rates
+// Indicative EUR price ranges for your single vehicle — adjust to your exact rates
 const BASE_RATES = {
-  airport: { sedan: [20, 30], van: [30, 45], minibus: [55, 80] },
-  agafay: { sedan: [45, 65], van: [60, 85], minibus: [95, 130] },
-  excursion: { sedan: [80, 115], van: [100, 145], minibus: [150, 210] },
-  city: { sedan: [120, 180], van: [160, 230], minibus: [230, 320] },
+  airport: [20, 30],
+  agafay: [55, 75],
+  excursion: [80, 125],
+  city: [130, 190],
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   initYear();
   initMobileNav();
-  initFleetFilter();
   initFaqAccordion();
   initWhatsAppLinks();
   initQuoteForm();
@@ -53,25 +52,6 @@ function initMobileNav() {
   });
 }
 
-function initFleetFilter() {
-  const buttons = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".fleet-card");
-  if (!buttons.length || !cards.length) return;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-      buttons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      cards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !match);
-      });
-    });
-  });
-}
-
 function initFaqAccordion() {
   const triggers = document.querySelectorAll(".faq-trigger");
   triggers.forEach((trigger) => {
@@ -89,7 +69,7 @@ function initFaqAccordion() {
 
 function initWhatsAppLinks() {
   const defaultMsg =
-    "Salam! I would like to book or ask about a private transfer in Marrakech.";
+    "Salam Bellani Transport! I would like to book or ask about a private ride in Marrakech.";
   const directLinks = [
     document.getElementById("floating-whatsapp"),
     document.getElementById("banner-whatsapp"),
@@ -107,7 +87,6 @@ function initWhatsAppLinks() {
 function initQuoteForm() {
   const form = document.getElementById("quote-form");
   const serviceSelect = document.getElementById("service-type");
-  const vehicleSelect = document.getElementById("vehicle-class");
   const passengersInput = document.getElementById("passengers");
   const estimateEl = document.getElementById("estimate-price");
   const statusEl = document.getElementById("form-status");
@@ -116,36 +95,14 @@ function initQuoteForm() {
 
   const updateEstimate = () => {
     const service = serviceSelect.value;
-    const vehicle = vehicleSelect.value;
-    const [minEur, maxEur] = BASE_RATES[service]?.[vehicle] || [20, 35];
+    const [minEur, maxEur] = BASE_RATES[service] || [20, 35];
     const minMad = minEur * CONFIG.madPerEur;
     const maxMad = maxEur * CONFIG.madPerEur;
     estimateEl.textContent = `€${minEur} – €${maxEur} (${minMad}–${maxMad} MAD)`;
   };
 
-  passengersInput.addEventListener("input", () => {
-    const pax = Number(passengersInput.value) || 1;
-    if (pax > 7) {
-      vehicleSelect.value = "minibus";
-    } else if (pax > 3 && vehicleSelect.value === "sedan") {
-      vehicleSelect.value = "van";
-    }
-    updateEstimate();
-  });
-
   serviceSelect.addEventListener("change", updateEstimate);
-  vehicleSelect.addEventListener("change", updateEstimate);
   updateEstimate();
-
-  // Prefill from Fleet cards
-  document.querySelectorAll(".select-vehicle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (btn.dataset.vehicle) {
-        vehicleSelect.value = btn.dataset.vehicle;
-        updateEstimate();
-      }
-    });
-  });
 
   // Prefill from Marrakech Popular Routes
   document.querySelectorAll(".prefill-route").forEach((btn) => {
@@ -180,13 +137,11 @@ function initQuoteForm() {
     }
 
     const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
-    const vehicleText = vehicleSelect.options[vehicleSelect.selectedIndex].text;
 
     const lines = [
-      "Salam! I would like to book a Marrakech transfer:",
+      "Salam Bellani Transport! I would like to book a ride:",
       `• Name: ${customerName}`,
       `• Trip Type: ${serviceText}`,
-      `• Vehicle: ${vehicleText}`,
       `• Pickup: ${pickup}`,
       `• Drop-off: ${dropoff}`,
       `• Date & Time: ${pickupDate.replace("T", " ")}`,
