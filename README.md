@@ -10,7 +10,7 @@ A responsive, zero-dependency HTML/CSS/JavaScript landing page built for an **in
 - `script.js` — WhatsApp message builder, EUR/MAD indicative rate estimator, route prefill, FAQ accordion, and `trackWhatsAppLead` conversion hooks.
 - `logo.png` — Transparent brand icon used in the header, footer, and browser favicon.
 - `vehicle.jpg` — Photo displayed in the `My Vehicle` section.
-- `images/` — Destination photos (`medina.jpg`, `agafay.jpg`, `ourika.jpg`).
+- `images/` — Service & destination photos (`service-airport.jpg`, `service-excursion.jpg`, `medina.jpg`, `agafay.jpg`, `ourika.jpg`).
 
 ## Pre-Ad Launch Checklist
 

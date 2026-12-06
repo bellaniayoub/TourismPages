@@ -533,6 +533,39 @@ p {
   box-shadow: var(--shadow-sm);
 }
 
+.service-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 0.35s ease;
+}
+
+.service-card:hover .service-media img {
+  transform: scale(1.04);
+}
+
+.service-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .service-card h3 {
   font-size: 1.08rem;
   margin-bottom: 0.45rem;
@@ -545,15 +578,18 @@ p {
 }
 
 .icon-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(217, 119, 36, 0.12);
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.94);
   color: var(--accent);
   display: grid;
   place-items: center;
-  padding: 10px;
-  margin-bottom: 1rem;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(15, 41, 58, 0.16);
 }
 
 /* Single Vehicle Showcase */
