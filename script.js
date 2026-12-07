@@ -1,20 +1,19 @@
 /**
- * Bellani Transport (Marrakech) — Individual Driver WhatsApp Booking Logic
- * IMPORTANT: Replace `whatsappNumber` below with your real Morocco WhatsApp number
- * in international format without '+' or spaces (e.g., "212612345678").
+ * Bellani Transport (Marrakech) — WhatsApp Booking Logic
+ * Vehicles: Skoda Superb (1–3 pax) & Hyundai Staria (up to 8 pax)
  */
 
 const CONFIG = {
-  whatsappNumber: "212600000000",
+  whatsappNumber: "212652662887",
   madPerEur: 10, // Approximate display conversion (1 EUR ≈ 10 MAD)
 };
 
-// Indicative EUR price ranges for your single vehicle — adjust to your exact rates
+// Indicative EUR price ranges by trip type & vehicle — adjust to your exact rates
 const BASE_RATES = {
-  airport: [20, 30],
-  agafay: [55, 75],
-  excursion: [80, 125],
-  city: [130, 190],
+  airport: { superb: [20, 25], staria: [30, 40] },
+  agafay: { superb: [50, 65], staria: [65, 85] },
+  excursion: { superb: [80, 110], staria: [100, 140] },
+  city: { superb: [120, 160], staria: [150, 210] },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -104,24 +103,45 @@ function initWhatsAppLinks() {
 function initQuoteForm() {
   const form = document.getElementById("quote-form");
   const serviceSelect = document.getElementById("service-type");
+  const vehicleSelect = document.getElementById("vehicle-choice");
   const passengersInput = document.getElementById("passengers");
   const estimateEl = document.getElementById("estimate-price");
   const statusEl = document.getElementById("form-status");
 
-  if (!form) return;
+  if (!form || !vehicleSelect) return;
 
   const updateEstimate = () => {
     const service = serviceSelect.value;
-    const [minEur, maxEur] = BASE_RATES[service] || [20, 35];
+    const vehicle = vehicleSelect.value;
+    const [minEur, maxEur] = BASE_RATES[service]?.[vehicle] || [20, 35];
     const minMad = minEur * CONFIG.madPerEur;
     const maxMad = maxEur * CONFIG.madPerEur;
     estimateEl.textContent = `€${minEur} – €${maxEur} (${minMad}–${maxMad} MAD)`;
   };
 
+  passengersInput.addEventListener("input", () => {
+    const pax = Number(passengersInput.value) || 1;
+    if (pax > 3 && vehicleSelect.value === "superb") {
+      vehicleSelect.value = "staria";
+    }
+    updateEstimate();
+  });
+
   serviceSelect.addEventListener("change", updateEstimate);
+  vehicleSelect.addEventListener("change", updateEstimate);
   updateEstimate();
 
-  // Prefill from Marrakech Popular Routes
+  // Prefill from My Vehicles cards
+  document.querySelectorAll(".select-vehicle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.vehicle) {
+        vehicleSelect.value = btn.dataset.vehicle;
+        updateEstimate();
+      }
+    });
+  });
+
+  // Prefill from Marrakech Popular Routes & Destinations
   document.querySelectorAll(".prefill-route").forEach((btn) => {
     btn.addEventListener("click", () => {
       const pickupEl = document.getElementById("pickup");
@@ -154,11 +174,13 @@ function initQuoteForm() {
     }
 
     const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+    const vehicleText = vehicleSelect.options[vehicleSelect.selectedIndex].text;
 
     const lines = [
       "Salam Bellani Transport! I would like to book a ride:",
       `• Name: ${customerName}`,
       `• Trip Type: ${serviceText}`,
+      `• Vehicle: ${vehicleText}`,
       `• Pickup: ${pickup}`,
       `• Drop-off: ${dropoff}`,
       `• Date & Time: ${pickupDate.replace("T", " ")}`,
@@ -171,7 +193,7 @@ function initQuoteForm() {
     }
 
     window.open(buildWhatsAppUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
-    trackWhatsAppLead(`quote_form_${serviceSelect.value}`);
+    trackWhatsAppLead(`quote_form_${serviceSelect.value}_${vehicleSelect.value}`);
     setStatus("Opening WhatsApp with your trip details ready to send.", "success");
   });
 }
